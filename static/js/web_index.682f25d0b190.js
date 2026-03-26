@@ -30,6 +30,18 @@ document.querySelector('#modalForVideo').addEventListener('hide.bs.modal', () =>
 
 window.addEventListener('load', () => {
     let index_about = document.querySelector('.index-about-background');
-    let bgimg = index_about.dataset.bgimg;
-    document.getElementsByClassName('index-about-background')[0].style.backgroundImage = `url(${location.origin + bgimg})`;
+    if (index_about && index_about.dataset) {
+        let bgimg = index_about.dataset.bgimg || '';
+        if (bgimg) {
+            document.getElementsByClassName('index-about-background')[0].style.backgroundImage = `url(${location.origin + bgimg})`;
+        }
+    }
+    // Ensure anchors that contain only images have accessible names
+    document.querySelectorAll('#carousel .carousel-inner a, .swiper-wrapper a').forEach(a => {
+        if (!a.getAttribute('aria-label')) {
+            const img = a.querySelector('img');
+            const label = img && img.alt ? img.alt : (a.title || '開啟新聞詳情');
+            if (label) a.setAttribute('aria-label', label);
+        }
+    });
 });
